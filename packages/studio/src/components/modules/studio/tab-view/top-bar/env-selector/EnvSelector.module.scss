@@ -1,0 +1,88 @@
+.envButton {
+  height: 32px;
+  background-color: var(--color-background-light);
+  color: var(--color-font);
+  border: none;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 10px;
+  border-left: 1px solid var(--color-border);
+  padding: 0px 10px 0px 15px;
+
+  span {
+    flex: 1;
+    text-align: start;
+    font-size: var(--font-size-s);
+    line-height: var(--line-height-xs);
+  }
+
+  &:hover {
+    cursor: pointer;
+    opacity: 1;
+  }
+}
+
+.envDropdown {
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+
+  .envList {
+    display: flex;
+    flex-direction: column;
+    padding: 4px;
+  }
+
+  .envOption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    font-size: var(--font-size-s);
+    line-height: var(--line-height-s);
+    border-radius: var(--radius-m);
+    cursor: pointer;
+    gap: 10px;
+
+    .envName {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &:hover {
+      background-color: var(--color-input-background);
+    }
+
+    &.active {
+      font-weight: var(--font-weight-semibold);
+    }
+  }
+
+  .divider {
+    height: 1px;
+    background-color: var(--color-border);
+    margin: 0px 4px;
+  }
+
+  .editButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    margin: 4px;
+    font-size: var(--font-size-s);
+    line-height: var(--line-height-s);
+    background: none;
+    border: none;
+    border-radius: var(--radius-m);
+    color: var(--color-font);
+    cursor: pointer;
+
+    &:hover {
+      background-color: var(--color-input-background);
+    }
+  }
+}
