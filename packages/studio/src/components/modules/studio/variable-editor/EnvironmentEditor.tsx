@@ -17,14 +17,13 @@ type TabType = "variables" | "headers";
 
 export default function EnvironmentEditor({ close, data }: TProps<unknown, { tab?: TabType }>) {
   const hasAnimatedRef = useRef(false);
-  const { environments, activeEnvironmentId, createEnvironment, updateEnvironment, deleteEnvironment, setActiveEnvironment } = useApiStore(
-    useShallow(({ environments, activeEnvironmentId, createEnvironment, updateEnvironment, deleteEnvironment, setActiveEnvironment }) => ({
+  const { environments, activeEnvironmentId, createEnvironment, updateEnvironment, deleteEnvironment } = useApiStore(
+    useShallow(({ environments, activeEnvironmentId, createEnvironment, updateEnvironment, deleteEnvironment }) => ({
       environments,
       activeEnvironmentId,
       createEnvironment,
       updateEnvironment,
       deleteEnvironment,
-      setActiveEnvironment,
     }))
   );
 
@@ -62,8 +61,7 @@ export default function EnvironmentEditor({ close, data }: TProps<unknown, { tab
 
   const handleSelectEnvironment = useCallback((envId: string) => {
     setSelectedEnvironmentId(envId);
-    setActiveEnvironment(envId);
-  }, [setActiveEnvironment]);
+  }, []);
 
   return (
     <div className={styles.variableEditor}>
